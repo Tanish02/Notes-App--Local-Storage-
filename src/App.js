@@ -1,3 +1,4 @@
+import { NotesApp } from "./NotesApp";
 
 function App() {
   return (
@@ -5,6 +6,8 @@ function App() {
       <h1>
         My Notes App
       </h1>
+
+      <NotesApp />
     </div>
   );
 }
