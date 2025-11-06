@@ -15,13 +15,13 @@ function NotesApp() {
         localStorage.setItem("notes", JSON.stringify(notes));
     }, [notes]);
 
-    function addNotes() {
+    function addNote() {
         if (input.trim() === "") return;
         setNotes([...notes, input]);
         setInput("");
     }
 
-    function deleteNotes(i) {
+    function deleteNote(i) {
         setNotes(notes.filter((_, index) => index !== i));
 
     }
@@ -29,19 +29,25 @@ function NotesApp() {
     return (
         <div style={{ textAlign: "center" }}>
             <input
-
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Write a Note...."
             />
 
+            <button onClick={addNote}>
+                Add
+            </button>
 
-
-
+            <ul>
+                {notes.map((note, i) => (
+                    <li key={i}>
+                        {note} <button onClick={() => deleteNote(i)}> ❌ </button>
+                    </li>
+                ))}
+            </ul>
 
         </div>
-    )
-
-
-
-
+    );
 }
 
 export { NotesApp };
